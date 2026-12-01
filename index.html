@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Fábrica de Raios de Sol</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- engrenagem fofa (usada em vários lugares) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="gear" viewBox="0 0 100 100">
+  <circle class="teeth" cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width="14" stroke-dasharray="14.14 14.14"/>
+  <circle cx="50" cy="50" r="30" fill="currentColor" stroke="#073b4c" stroke-width="4"/>
+  <circle cx="42" cy="46" r="3.5" fill="#073b4c"/><circle cx="58" cy="46" r="3.5" fill="#073b4c"/>
+  <path d="M42 58q8 7 16 0" fill="none" stroke="#073b4c" stroke-width="3.5" stroke-linecap="round"/>
+</symbol></defs></svg>
+
+<header class="top">
+  <b class="logo">☀️ Fábrica de Raios de Sol</b>
+  <nav class="tabs" id="tabs" aria-label="Etapas"></nav>
+</header>
+
+<main>
+
+<!-- ETAPA 1: BOAS-VINDAS -->
+<section class="step on" id="s0">
+  <div class="hero">
+    <svg class="gear g1" style="color:#F77F00" viewBox="0 0 100 100"><use href="#gear" width="100" height="100"/></svg>
+    <svg class="gear g2" style="color:#118AB2" viewBox="0 0 100 100"><use href="#gear" width="100" height="100"/></svg>
+    <svg class="gear g3" style="color:#06D6A0" viewBox="0 0 100 100"><use href="#gear" width="100" height="100"/></svg>
+    <h1>A Fábrica de <span>Raios de Sol</span></h1>
+    <div class="guide">
+      <div class="spark big" data-spark="happy"></div>
+      <p class="bubble">Oi! Eu sou a Faísca! ⚡ Bem-vindos, novos inspetores de energia! Vamos descobrir como o Sol faz a luz da nossa casa?</p>
+    </div>
+    <button class="btn big" data-go="1">Entrar na Fábrica ➜</button>
+  </div>
+</section>
+
+<!-- ETAPA 2: COMO A LUZ VIRA ENERGIA -->
+<section class="step" id="s1">
+  <h2>Como a luz vira energia?</h2>
+  <p class="lead">O Sol manda bolinhas de luz pelos tubos até a nossa casa. Como está o tempo lá fora?</p>
+  <div class="modes">
+    <button class="mode" data-mode="day">☀️ Dia ensolarado</button>
+    <button class="mode" data-mode="cloudy">⛅ Dia nublado</button>
+    <button class="mode" data-mode="night">🌙 Noite</button>
+  </div>
+
+  <svg id="scene" class="scene day" viewBox="0 0 900 340" role="img" aria-label="Caminho da luz: Sol, placa solar, inversor com bateria e casa">
+    <defs>
+      <path id="t1" d="M140 110C185 110 180 190 225 190"/>
+      <path id="t2" d="M330 190H430"/>
+      <path id="t3" d="M560 190H700"/>
+    </defs>
+    <rect class="bg" width="900" height="340"/>
+    <rect y="270" width="900" height="70" fill="#9be39a"/>
+
+    <g class="starel" fill="#fff3b0"><circle cx="250" cy="40" r="4"/><circle cx="420" cy="70" r="3"/><circle cx="560" cy="35" r="4"/><circle cx="640" cy="80" r="3"/><circle cx="840" cy="40" r="4"/></g>
+
+    <g class="sunel" transform="translate(90,100)">
+      <circle class="rays" r="50" fill="none" stroke="#F77F00" stroke-width="14" stroke-dasharray="12 12.8"/>
+      <circle r="38" fill="#FFD166" stroke="#F77F00" stroke-width="4"/>
+      <circle cx="-13" cy="-6" r="5" fill="#073b4c"/><circle cx="13" cy="-6" r="5" fill="#073b4c"/>
+      <path d="M-14 8q14 14 28 0" fill="none" stroke="#073b4c" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g class="moonel" transform="translate(90,95)"><circle r="36" fill="#fff3b0"/><circle cx="16" cy="-8" r="30" fill="#1d2b53"/></g>
+    <g class="cloudel" transform="translate(115,95)" fill="#fff"><circle cx="-24" cy="-8" r="24"/><circle cx="14" cy="-18" r="28"/><ellipse cy="6" rx="58" ry="24"/></g>
+
+    <use href="#t1" class="tube-o"/><use href="#t2" class="tube-o"/><use href="#t3" class="tube-o"/>
+    <use href="#t1" class="tube-i"/><use href="#t2" class="tube-i"/><use href="#t3" class="tube-i"/>
+    <g id="balls"></g>
+
+    <use href="#gear" x="392" y="62" width="56" height="56" style="color:#F77F00"/>
+    <use href="#gear" x="548" y="70" width="46" height="46" style="color:#118AB2"/>
+
+    <!-- placa solar -->
+    <g transform="translate(210,120)">
+      <path d="M0 100L30 20H140L110 100Z" fill="#118AB2" stroke="#073b4c" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M10 60H125M45 20L22 100M85 20L66 100" stroke="#8fd3ee" stroke-width="3"/>
+      <path d="M62 100V150M30 150H100" stroke="#073b4c" stroke-width="6" stroke-linecap="round"/>
+    </g>
+    <!-- inversor + bateria -->
+    <g transform="translate(430,120)">
+      <rect width="130" height="150" rx="22" fill="#06D6A0" stroke="#073b4c" stroke-width="5"/>
+      <circle cx="48" cy="14" r="4.5" fill="#073b4c"/><circle cx="82" cy="14" r="4.5" fill="#073b4c"/>
+      <path d="M54 19q11 7 22 0" fill="none" stroke="#073b4c" stroke-width="3" stroke-linecap="round"/>
+      <rect x="55" y="28" width="20" height="9" rx="3" fill="#073b4c"/>
+      <rect x="38" y="36" width="54" height="86" rx="10" fill="#fff" stroke="#073b4c" stroke-width="4"/>
+      <rect id="batfill" x="44" y="44" width="42" height="70" rx="6" fill="#06D6A0"/>
+    </g>
+    <!-- casa -->
+    <g transform="translate(700,100)">
+      <rect y="60" width="140" height="110" rx="8" fill="#fff4d6" stroke="#073b4c" stroke-width="5"/>
+      <path d="M-10 66L70 0L150 66Z" fill="#EF476F" stroke="#073b4c" stroke-width="5" stroke-linejoin="round"/>
+      <rect x="55" y="105" width="30" height="65" rx="6" fill="#118AB2" stroke="#073b4c" stroke-width="4"/>
+      <rect class="win" x="14" y="85" width="30" height="30" rx="5"/><rect class="win" x="96" y="85" width="30" height="30" rx="5"/>
+    </g>
+
+    <g class="lbl"><text x="90" y="312">Sol</text><text x="280" y="312">Placa solar</text><text x="495" y="312">Inversor + bateria</text><text x="770" y="312">Casa</text></g>
+  </svg>
+
+  <div class="flow-row">
+    <div class="spark" id="flow-spark"></div>
+    <div>
+      <p class="bubble" id="flow-msg"></p>
+      <p class="lbl2">Produção de bolinhas de luz: <b id="prod-txt"></b></p>
+      <div class="prod"><i id="prod"></i></div>
+    </div>
+  </div>
+  <div class="nav2"><button class="btn alt" data-go="0">⬅ Voltar</button><button class="btn" data-go="2">Ir para o painel ➜</button></div>
+</section>
+
+<!-- ETAPA 3: PAINEL DE CONTROLE -->
+<section class="step" id="s2">
+  <h2>Painel de Controle da Casa</h2>
+  <p class="lead">Ligue e desligue os aparelhos. Cuide da energia para os trabalhadores ficarem felizes!</p>
+  <div class="card panel" id="panel">
+    <div class="ap-grid" id="ap"></div>
+    <aside class="side">
+      <p class="lbl">Que horas são?</p>
+      <div class="seg"><button data-t="day" aria-pressed="true">☀️ Dia</button><button data-t="night" aria-pressed="false">🌙 Noite</button></div>
+      <p class="lbl">Tem gente na sala?</p>
+      <div class="seg"><button data-p="1" aria-pressed="true">👨‍👩‍👧 Tem gente</button><button data-p="0" aria-pressed="false">🚪 Sala vazia</button></div>
+      <p class="lbl">Energia da casa</p>
+      <div class="battery"><div class="bat"><div class="fill" id="fill"></div><b id="pct">80%</b></div><div class="nub"></div></div>
+      <div class="crew" id="crew"></div>
+      <p class="hint" id="hint" aria-live="polite"></p>
+    </aside>
+  </div>
+  <div class="nav2"><button class="btn alt" data-go="1">⬅ Voltar</button><button class="btn" data-go="3">Ir para o desafio ➜</button></div>
+</section>
+
+<!-- ETAPA 4: QUIZ -->
+<section class="step" id="s3">
+  <h2>Desafio Rápido dos Inspetores</h2>
+  <div class="card kids" id="quiz"><div id="quiz-in"></div></div>
+  <div class="nav2"><button class="btn alt" data-go="2">⬅ Voltar</button><button class="btn alt" data-go="0">🏠 Início</button></div>
+</section>
+
+</main>
+<script src="app.js"></script>
+</body>
+</html>
