@@ -7,7 +7,7 @@
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
 
-🔗 **Demonstração:** [link do GitHub Pages aqui]
+🔗 **Demonstração:**  https://virginiaratis.github.io/Projeto_EnergiaCerta/
 
 <img width="1816" height="1018" alt="image" src="https://github.com/user-attachments/assets/0b2ac658-f0d5-48a4-bec9-13a3506b0247" />
 
