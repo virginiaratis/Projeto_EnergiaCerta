@@ -9,7 +9,7 @@
 
 🔗 **Demonstração:** [link do GitHub Pages aqui]
 
-[<img width="1816" height="1018" alt="image" src="https://github.com/user-attachments/assets/0b2ac658-f0d5-48a4-bec9-13a3506b0247" />
+<img width="1816" height="1018" alt="image" src="https://github.com/user-attachments/assets/0b2ac658-f0d5-48a4-bec9-13a3506b0247" />
 
 ## 📖 Sobre o projeto
 
